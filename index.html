@@ -264,7 +264,15 @@ const PRODUTOS=[
   desc:'Mini luminária em formato de flor de lótus, impressa em 3D, com aprox. 8 × 8 cm. Acompanha vela de LED: acesa, a luz atravessa as pétalas e deixa o cantinho mais aconchegante. Fica linda no quarto, na mesa de cabeceira ou na sala.',
   time:'A partir de 3 dias, a combinar conforme a quantidade',
   colors:['#FFFFFF','#EFE3C8'],
-  inclui:'Vela de LED inclusa'}
+  inclui:'Vela de LED inclusa'},
+ {id:'chaveiro-envelope-com-foto',name:'Chaveiro Envelope com Foto',cat:'Lembrancinhas',price:15,unit:'a unidade',badge:'Com sua foto',tone:'sol',
+  foto:'fotos/chaveiro-envelope.jpg',
+  desc:'Chaveiro em formato de envelope com coraçãozinho, impresso em 3D. A frente desliza e revela uma foto de 3 × 4 cm (foto não inclusa). Escolha a cor do envelope e a cor do coração. Lembrancinha perfeita para levar quem você ama sempre junto.',
+  time:'A partir de 3 dias, a combinar conforme a quantidade',
+  colors:['#FFFFFF','#EFE3C8'],
+  corLabel:'Cor do envelope',
+  modLabel:'Cor do coração',
+  modelos:[{id:'pink',nome:'Coração pink',foto:'fotos/chaveiro-envelope.jpg'},{id:'rosa',nome:'Coração rosa claro',foto:'fotos/chaveiro-envelope-rosa.jpg'},{id:'vermelho',nome:'Coração vermelho',foto:'fotos/chaveiro-envelope-vermelho.jpg'}]}
 ];
 // ========================================
 
@@ -330,7 +338,7 @@ function product(p){
     <p class="desc">${esc(p.desc)}</p>
     ${p.modelos?`<div><div class="lbl">${esc(p.modLabel||'Escolha os modelos')}</div><div class="models">${p.modelos.map(m=>`<div class="model${s.mix[m.id]?' on':''}" data-m="${m.id}"><img src="${esc(m.foto)}" alt="${esc(m.nome)}"><div class="mn"><span>${esc(m.nome)}${m.price?`<small class="msub">${brl(m.price)}${m.sub?' · '+esc(m.sub):''}</small>`:''}</span></div>${stepper(m.id,s.mix[m.id],0)}</div>`).join('')}</div>
       ${p.modelos.some(m=>m.pede)?`<div class="names">${p.modelos.filter(m=>m.pede).map(m=>`<label data-nm="${m.id}" ${s.mix[m.id]?'':'hidden'}><div class="lbl">${esc(m.pede)}</div><input class="txt" data-names="${m.id}" maxlength="300" autocomplete="off" placeholder="${esc(m.ex)}" value="${esc(s.names[m.id]||'')}"><p class="hint">Um nome por enfeite, separados por vírgula.</p></label>`).join('')}</div>`:''}</div>`:''}
-    ${p.colors?`<div><div class="lbl">Cor</div><div class="colors" role="group" aria-label="Cor">${p.colors.map(c=>`<button class="chip" data-cor="${c}" aria-pressed="${s.cor===c}"><span class="dot" style="background:${c}"></span>${CORES[c]}</button>`).join('')}</div>${p.corHint?`<p class="hint">${esc(p.corHint)}</p>`:''}</div>`:''}
+    ${p.colors?`<div><div class="lbl">${esc(p.corLabel||'Cor')}</div><div class="colors" role="group" aria-label="${esc(p.corLabel||'Cor')}">${p.colors.map(c=>`<button class="chip" data-cor="${c}" aria-pressed="${s.cor===c}"><span class="dot" style="background:${c}"></span>${CORES[c]}</button>`).join('')}</div>${p.corHint?`<p class="hint">${esc(p.corHint)}</p>`:''}</div>`:''}
     ${p.lista?`<label><div class="lbl">${esc(p.lista.label)}</div><textarea class="txt" id="lista" rows="3" maxlength="400" placeholder="${esc(p.lista.ex)}">${esc(s.lista||'')}</textarea><p class="hint">${esc(p.lista.hint)}</p></label>`:''}
     ${p.nome?`<label><div class="lbl">Nome (opcional)</div><input class="txt" id="nome" maxlength="20" autocomplete="off" placeholder="Ex.: Luna" value="${esc(s.nome)}"></label>`:''}
     ${p.modelos?'':`<div class="qty"><div class="lbl" style="margin:0">Quantidade</div>${stepper('q',s.qtd,1)}</div>`}
@@ -388,8 +396,8 @@ function resumo(p,s){
   const n=p.modelos?p.modelos.reduce((a,m)=>a+s.mix[m.id]*(m.un||1),0):s.qtd;
   const total=p.modelos?p.modelos.reduce((a,m)=>a+s.mix[m.id]*(m.price||p.price),0):p.price*s.qtd;
   const L=[];
-  if(p.modelos){p.modelos.filter(m=>s.mix[m.id]>0).forEach(m=>L.push(`${s.mix[m.id]}× ${m.nome}`+(m.pede&&s.names[m.id]?` (nomes: ${s.names[m.id]})`:'')+(m.sub?` (${m.sub.toLowerCase()})`:'')));if(s.cor)L.push(`Cor: ${CORES[s.cor]}`);if(s.lista)L.push(`Nomes: ${s.lista}`)}
-  else{if(s.cor)L.push(`Cor: ${CORES[s.cor]}`);if(s.nome)L.push(`Nome: ${s.nome}`);L.push(`Quantidade: ${s.qtd}`)}
+  if(p.modelos){p.modelos.filter(m=>s.mix[m.id]>0).forEach(m=>L.push(`${s.mix[m.id]}× ${m.nome}`+(m.pede&&s.names[m.id]?` (nomes: ${s.names[m.id]})`:'')+(m.sub?` (${m.sub.toLowerCase()})`:'')));if(s.cor)L.push(`${p.corLabel||'Cor'}: ${CORES[s.cor]}`);if(s.lista)L.push(`Nomes: ${s.lista}`)}
+  else{if(s.cor)L.push(`${p.corLabel||'Cor'}: ${CORES[s.cor]}`);if(s.nome)L.push(`Nome: ${s.nome}`);L.push(`Quantidade: ${s.qtd}`)}
   return {n,total,L};
 }
 function bar(){
