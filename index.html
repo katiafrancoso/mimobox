@@ -280,6 +280,11 @@ const TODOS_PRODUTOS=[
   foto:'fotos/polvinho-maluco.jpg',
   desc:'Fidget toy impresso em 3D: um polvinho sorridente com tentáculos articulados e haste torcida, gostoso de mexer e de brincar. Tem cerca de 15 cm de altura. As cores são a combinar: escolha a sua e avise pelo WhatsApp.',
   time:'A partir de 3 dias, a combinar conforme a quantidade'},
+ {id:'estojo-personalizado-nome',name:'Estojo Personalizado com Nome',cat:'Datas',price:39.9,unit:'a unidade',badge:'Volta às aulas',tone:'turquesa',
+  foto:'fotos/estojo-nome.jpg',
+  desc:'Estojo impresso em 3D com tampa deslizante e o nome em relevo, enfeitado com florzinhas. Cabe lápis, canetas e borracha, e é a cara da volta às aulas. O nome pode ter até 10 letras. As cores são a combinar: escolha as suas e avise pelo WhatsApp.',
+  time:'A partir de 3 dias, a combinar conforme a quantidade',
+  lista:{label:'Nome no estojo',msg:'Nome(s)',ex:'Ex.: Julia',hint:'Até 10 letras por nome. Se for mais de um estojo, separe os nomes por vírgula.'}},
  {id:'chaveiro-clicker-times',name:'Chaveiro Clicker Times',cat:'Lembrancinhas',price:15,unit:'a unidade',badge:'Futebol',tone:'sol',
   foto:'fotos/clicker-times.jpg',
   desc:'Chaveiro clicker impresso em 3D com o escudo do time: aperta e faz clique. Fica lindo nas chaves ou na mochila e é presente certeiro para torcedor. Vem com argola. Escolha o time; dá para misturar no mesmo pedido.',
@@ -475,7 +480,7 @@ function resumo(p,s){
   const total=p.modelos?p.modelos.reduce((a,m)=>a+s.mix[m.id]*(m.price||p.price),0):p.price*s.qtd;
   const L=[];
   if(p.modelos){p.modelos.filter(m=>s.mix[m.id]>0).forEach(m=>L.push(`${s.mix[m.id]}× ${m.nome}`+(m.pede&&s.names[m.id]?` (nomes: ${s.names[m.id]})`:'')+(m.sub?` (${m.sub.toLowerCase()})`:'')));if(s.cor)L.push(`${p.corLabel||'Cor'}: ${CORES[s.cor]}`);if(s.lista)L.push(`Nomes: ${s.lista}`)}
-  else{if(s.cor)L.push(`${p.corLabel||'Cor'}: ${CORES[s.cor]}`);if(s.nome)L.push(`Nome: ${s.nome}`);L.push(`Quantidade: ${s.qtd}`)}
+  else{if(s.cor)L.push(`${p.corLabel||'Cor'}: ${CORES[s.cor]}`);if(s.nome)L.push(`Nome: ${s.nome}`);if(s.lista)L.push(`${p.lista.msg||'Nomes'}: ${s.lista}`);L.push(`Quantidade: ${s.qtd}`)}
   return {n,total,L};
 }
 function bar(){
